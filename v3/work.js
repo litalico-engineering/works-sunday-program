@@ -73,7 +73,7 @@ function renderBlock(b) {
   reset.addEventListener('click', () => { ta.value = b.text; });
   const actions = el('div', 'actions');
   actions.append(makeCopy(() => ta.value, 'この例文をコピー'), reset);
-  left.append(el('h3', '', b.title), el('p', 'edit-note', '例文は書きかえできます。「（　）」の部分は、自分の内容に入れかえてください。'), ta, actions);
+  left.append(el('h3', '', b.title), el('p', 'edit-note', '例文は書きかえできます。【　】や（　）の部分は、自分の内容に入れかえてください。'), ta, actions);
   const right = el('div');
   right.append(el('p', 'why', b.why));
   if (b.steps) {
