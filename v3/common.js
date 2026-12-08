@@ -48,7 +48,7 @@ function aiOpenLinks({ mobile = false } = {}) {
   box.append(row);
   if (!mobile) {
     box.append(
-      el('p', 'ai-open-note', '新しいタブで開きます。2回目からは、同じAIのタブを使います。貼り付けて送信したら、このページに戻らなくても大丈夫です。'),
+      el('p', 'ai-open-note', '新しいタブで開きます。貼り付けて送信したら、このページに戻らなくても大丈夫です。'),
       logoutNote()
     );
   }
