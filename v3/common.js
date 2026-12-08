@@ -40,14 +40,15 @@ function aiOpenLinks({ mobile = false } = {}) {
   AI_LINKS.forEach(a => {
     const link = el('a', 'ai-link', a.name + 'を開く');
     link.href = a.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
+    // 同じ名前のタブを再利用する（押すたびに同じAIのタブが増えないようにする）。
+    // noopener を付けると名前が効かず新しいタブになるため、rel は付けない
+    link.target = 'ai-chat-' + a.name;
     row.appendChild(link);
   });
   box.append(row);
   if (!mobile) {
     box.append(
-      el('p', 'ai-open-note', '新しいタブで開きます。貼り付けて送信したら、このページに戻らなくても大丈夫です。'),
+      el('p', 'ai-open-note', '新しいタブで開きます。2回目からは、同じAIのタブを使います。貼り付けて送信したら、このページに戻らなくても大丈夫です。'),
       logoutNote()
     );
   }

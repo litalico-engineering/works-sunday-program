@@ -10,16 +10,19 @@ const WORKS = {
     tabs: [
       { key: 'product', label: '🛒 テーマ① 優しく教えてもらう（全員）', blocks: [{
         title: '優しく教えてもらう',
-        why: '掃除ロボットか電気ケトルから選びます（迷ったらルンバにします）。ログインが必要なページや、個人情報が表示されるページは使いません。',
+        why: '掃除ロボットか電気ケトルから、気になるほうを1つ選びます。ログインが必要なページや、個人情報が表示されるページは使いません。',
+        links: [
+          { label: '掃除ロボット（ルンバ）の公式ページ', href: 'https://www.irobot-jp.com/roombacombo/2essentialrobot/index.html' },
+          { label: '電気ケトル（ティファール）の公式ページ', href: 'https://www.t-fal.co.jp/kettle/products/cafe-lock-control-limited-set1000026/' }
+        ],
         steps: [
-          '「この例文をコピー」を押して、AIの入力欄に貼る',
-          '掃除ロボットか電気ケトルの公式ホームページを開き、URLをコピー',
-          'AIの入力欄の【ページのURL】の所に貼る',
+          '「この例文をコピー」を押して、AIに貼る',
+          '選んだページを開き、URLをコピー',
+          '例文の【ページのURL】の所に貼る',
           'AIに送る'
         ],
         help: [
-          '迷ったら「ルンバ」で検索して、公式ホームページを開きます。',
-          'AIに「ページを読めません」と言われたら、ページの文章をコピーして、URLの代わりに貼ります。'
+          'AIが「ページを読めません」と答えたら、ページの文章をコピーして、URLの代わりに貼ります。'
         ],
         text: 'あなたは、機械が苦手な人にも伝えるのが上手な説明役です。\n下のページの内容を、3つのポイントで、やさしい言葉で説明してください。\nわからない言葉があれば、かんたんに言いかえてください。\n書いていないことは「書かれていません」と答えてください。\n\n【ページのURL】\n（ここに、選んだ製品のURLを貼ります）',
         checks: ['ポイントは3つになっていますか', 'むずかしい言葉は、やさしくなっていますか', 'ページにないことを、勝手に足していませんか（公式ページで確かめましょう）']
@@ -46,9 +49,9 @@ const WORKS = {
         title: '会社のホームページを整理してもらう',
         why: '気になる会社の公式ホームページのURLを使います。会社名は公式サイトに載っているものだけ入れ、応募の予定や選考の状況は書きません。',
         steps: [
-          '例文の【会社名】を直して、「この例文をコピー」を押し、AIの入力欄に貼る',
-          '会社案内などの公式ホームページを開き、URLをコピー',
-          'AIの入力欄の【公式サイトのURL】の所に貼って送る'
+          '例文の【会社名】を直して、「この例文をコピー」を押し、AIに貼る',
+          '会社案内を開き、URLをコピー',
+          '例文の【公式サイトのURL】の所に貼って、送る'
         ],
         help: [
           'URLを貼ってもAIが読み込めないときは、ページの文章をコピーして、URLの代わりに貼ります。'
@@ -76,6 +79,16 @@ function renderBlock(b) {
   left.append(el('h3', '', b.title), el('p', 'edit-note', '例文は書きかえできます。【　】や（　）の部分は、自分の内容に入れかえてください。'), ta, actions);
   const right = el('div');
   right.append(el('p', 'why', b.why));
+  if (b.links) {
+    right.append(el('p', 'check-cap', '開くページ（どちらか1つ）'));
+    const ul = el('ul', 'checks');
+    b.links.forEach(l => {
+      const a = el('a', '', l.label);
+      a.href = l.href; a.target = '_blank'; a.rel = 'noopener';
+      ul.appendChild(el('li', '', '')).appendChild(a);
+    });
+    right.appendChild(ul);
+  }
   if (b.steps) {
     right.append(el('p', 'check-cap', 'やり方'));
     const ol = el('ol', 'checks');

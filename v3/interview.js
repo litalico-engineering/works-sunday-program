@@ -80,7 +80,7 @@ function renderInterview() {
   const right = el('div', 'interview-side');
   const copyArea = el('div');
   const steps = el('ol', 'pc-steps');
-  ['左で練習のしかたを選ぶ', '「練習用の指示をコピー」を押す', 'AIの新しい会話に貼り付けて送信する', '質問に、文字で答える（10分で区切ります）']
+  ['練習を選ぶ', '「練習用の指示をコピー」を押す', 'AIの新しい会話に貼って、送信する', '文字で答える（10分で区切ります）']
     .forEach(t => steps.appendChild(el('li', '', t)));
   const pcPane = el('div', 'pc-pane');
   pcPane.append(el('p', 'check-cap', 'PCで文字で練習（基本）'), steps, copyArea);
