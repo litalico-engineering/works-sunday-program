@@ -10,7 +10,7 @@ const WORKS = {
     tabs: [
       { key: 'product', label: '🛒 テーマ① 優しく教えてもらう（全員）', blocks: [{
         title: '優しく教えてもらう',
-        why: '掃除ロボットか電気ケトルから、気になるほうを1つ選びます。ログインが必要なページや、個人情報が表示されるページは使いません。',
+        why: 'ログインが必要なページは使いません。',
         links: [
           { label: '掃除ロボット（ルンバ）の公式ページ', href: 'https://www.irobot-jp.com/roombacombo/2essentialrobot/index.html' },
           { label: '電気ケトル（ティファール）の公式ページ', href: 'https://www.t-fal.co.jp/kettle/products/cafe-lock-control-limited-set1000026/' }
