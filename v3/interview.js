@@ -62,10 +62,12 @@ function renderInterview() {
 
   // 左：種類の選択
   const left = el('div');
+  const safetyFold = el('details', 'check-fold');
+  safetyFold.append(el('summary', '', '練習を、安心して続けるためのお約束'), buildSafetyPanel());
   left.append(
     el('h3', '', 'AIと面接の練習をする'),
-    buildSafetyPanel(),
-    el('p', 'why', '練習のしかたを選びます。迷ったら「基本の面接」でOKです。練習は10分で区切ります。質問が全部終わらなくても、時間になったら終わりでOKです。')
+    safetyFold,
+    el('p', 'why', '迷ったら「基本の面接」でOKです。10分で区切ります。')
   );
   const fs = el('fieldset', 'choices');
   buildModeChoices(fs, window.INTERVIEW_MODES[0].key);
@@ -80,7 +82,7 @@ function renderInterview() {
   const right = el('div', 'interview-side');
   const copyArea = el('div');
   const steps = el('ol', 'pc-steps');
-  ['練習を選ぶ', '「練習用の指示をコピー」を押す', 'AIの新しい会話に貼って、送信する', '文字で答える（10分で区切ります）']
+  ['練習を選ぶ', '「練習用の指示をコピー」を押す', 'AIの新しい会話に貼って、送信する', '文字で答える']
     .forEach(t => steps.appendChild(el('li', '', t)));
   const pcPane = el('div', 'pc-pane');
   pcPane.append(el('p', 'check-cap', 'PCで文字で練習（基本）'), steps, copyArea);
@@ -94,8 +96,9 @@ function renderInterview() {
   qname.style.fontWeight = '700';
   qrBox.append(img, qname);
   voice.append(
-    el('p', 'how', 'スマホでQRコードを読み取ると、練習用の指示をコピーできます。AIの音声会話に貼り付けて、声に出して練習できます。講座中でも、講座のあと自宅でも使えます。'),    qrBox,
-    el('p', 'how', '🎧 声で練習するときは、イヤホンがあるとやりやすくなります（なくても大丈夫です。文字でも練習できます）。')
+    el('p', 'how', 'スマホでQRコードを読み取り、AIの音声会話に貼り付けて練習できます。'),
+    qrBox,
+    el('p', 'how', '🎧 イヤホンがあるとやりやすくなります。')
   );
   right.append(pcPane, voice, makeTimer());
 

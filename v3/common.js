@@ -101,7 +101,7 @@ function modeFromQuery() {
 // 面接練習の場所の案内。withEarphone を true にすると、イヤホンの案内も付く（スマホ用ページ）
 function buildEnvNote(withEarphone) {
   const box = el('div', 'env-note');
-  box.append(el('p', '', '📍 施設で練習するとき：他の利用者に配慮しつつ、スタッフの見える範囲で、部屋の隅に移動して練習してOKです。'));
+  box.append(el('p', '', '📍 センターで練習するとき：他のメンバーさんに配慮しつつ、スタッフの見える範囲で、部屋の隅に移動して練習してOKです。'));
   if (withEarphone) {
     box.append(el('p', '', '🎧 声で練習するとき：イヤホンがあると、やりやすくなります（なくても大丈夫です。文字でも練習できます）。'));
   }
