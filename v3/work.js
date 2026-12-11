@@ -8,8 +8,8 @@ const WORKS = {
     lead: 'テーマ①は全員で取り組みます。テーマ②は、リラックスかお出かけを選びましょう。早く終わったら、もう一方も試せます。',
     next: { href: 'work2.html', label: '次は ワーク②（就活編）へ →' },
     tabs: [
-      { key: 'product', label: '🛒 テーマ① 優しく教えてもらう（全員）', blocks: [{
-        title: '優しく教えてもらう',
+      { key: 'product', label: '🛒 テーマ① やさしく教えてもらう（全員）', blocks: [{
+        title: 'やさしく教えてもらう',
         why: 'ログインが必要なページは使いません。',
         links: [
           { label: '掃除ロボット（ルンバ）の公式ページ', href: 'https://www.irobot-jp.com/roombacombo/2essentialrobot/index.html' },

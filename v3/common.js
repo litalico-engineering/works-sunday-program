@@ -41,7 +41,8 @@ function aiOpenLinks({ mobile = false } = {}) {
     const link = el('a', 'ai-link', a.name + 'を開く');
     link.href = a.url;
     // 同じ名前のタブを再利用する（押すたびに同じAIのタブが増えないようにする）。
-    // noopener を付けると名前が効かず新しいタブになるため、rel は付けない
+    // noopener を付けると名前が効かず新しいタブになるため、意図的に rel は付けない
+    // （開いた先から window.opener を参照できる状態になるが、遷移先は ChatGPT・Gemini に限定しているため許容）
     link.target = 'ai-chat-' + a.name;
     row.appendChild(link);
   });
